@@ -174,4 +174,68 @@ namespace Roblox {
       constexpr std::uintptr_t Ecsv2Url = 0x4fc8be;
       constexpr std::uintptr_t ClientEndpoint = 0x5ce857;
    }
+   namespace BrowserService {
+      constexpr std::uintptr_t ExecuteJavaScript = 0x46a0ec4;
+      constexpr std::uintptr_t CloseBrowserWindow = 0x46a09cc;
+      constexpr std::uintptr_t BrowserWindowClosed = 0x5e8cb7c;
+      constexpr std::uintptr_t JavaScriptCallback = 0x223a380;
+      constexpr std::uintptr_t OpenBrowserWindow = 0x469f688;
+      constexpr std::uintptr_t SendCommand = 0x46a0584;
+   }
+   namespace Connection {
+      constexpr std::uintptr_t Connect = 0x23c5718;
+      constexpr std::uintptr_t ConnectParallel = 0x412e920;
+      constexpr std::uintptr_t Disconnect = 0x24aceac;
+      constexpr std::uintptr_t Once = 0x412ee58;
+      constexpr std::uintptr_t Wait = 0x24062ac;
+   }
+   namespace Misc {
+      constexpr std::uintptr_t ResumeStart = 0x31c0df4;
+      constexpr std::uintptr_t pushinstance_registry = 0x227fd84;
+      constexpr std::uintptr_t DataModel_HeartBeat = 0x2137550;
+      constexpr std::uintptr_t DataModel_Setup = 0x2139730;
+      constexpr std::uintptr_t Get_Property = 0x56d92b4;
+      constexpr std::uintptr_t queue_on_teleport = 0x4afb014;
+      constexpr std::uintptr_t RunService_RenderStepped = 0x23e50e4;
+      constexpr std::uintptr_t rbxcrash = 0x641e218;
+      constexpr std::uintptr_t enumgco = 0x31d2910;
+      constexpr std::uintptr_t table_unpack = 0x415b108;
+      constexpr std::uintptr_t Resume = 0x31c0e90;
+      constexpr std::uintptr_t getfield = 0x415c71c;
+      constexpr std::uintptr_t RenderJobConstructor = 0x23b5478;
+      constexpr std::uintptr_t ScriptContextSpawn = 0x40db7ac;
+      constexpr std::uintptr_t NetworkClient = 0x5b4449c;
+      constexpr std::uintptr_t Replicator = 0x5c56bc4;
+      constexpr std::uintptr_t String_Format = 0x415c9ac;
+      constexpr std::uintptr_t debug_profilebegin = 0x41af48c;
+      constexpr std::uintptr_t debug_profileend = 0x41af514;
+      constexpr std::uintptr_t WaitForChild = 0x2400d40;
+      constexpr std::uintptr_t SetParentInternal = 0x20d808c;
+      constexpr std::uintptr_t PlayerVerifySetParent = 0x2317c60;
+      constexpr std::uintptr_t SetSandboxed = 0x30e0e88;
+      constexpr std::uintptr_t HeartBeatJob = 0x2440c50;
+      constexpr std::uintptr_t PhysicsJob = 0x2428658;
+      constexpr std::uintptr_t GcStep = 0x24d5c7c;
+      constexpr std::uintptr_t DataModel_ClearContent = 0x4988ee8;
+      constexpr std::uintptr_t RenderViewBindWorkspace = 0x24b7d34;
+      constexpr std::uintptr_t MarketPlaceService_PromptPremiumPurchase = 0x3c60394;
+      constexpr std::uintptr_t RequireModuleScript = 0x2362a60;
+      constexpr std::uintptr_t ScriptsSignalConnect = 0x46ed874;
+      constexpr std::uintptr_t GetDetailsForBundle = 0x490cd70;
+      constexpr std::uintptr_t RegisterDataModelInstances = 0x1e6a224;
+      constexpr std::uintptr_t TelemetryAddField = 0x2044ce8;
+      constexpr std::uintptr_t PerformCall = 0x31c0ae8;
+      constexpr std::uintptr_t GetExtraSpace = 0x20aeacc;
+      constexpr std::uintptr_t SetExtraSpace = 0x21ae098;
+      constexpr std::uintptr_t CloneExtraSpace = 0x2353c94;
+      constexpr std::uintptr_t ExtraSpaceCopyCtor = 0x2353d6c;
+      constexpr std::uintptr_t ExtraSpaceLink = 0x2353d6c;
+      constexpr std::uintptr_t ScriptContextFromState = 0x2353b0c;
+      constexpr std::uintptr_t ExtraContainerGet = 0x227fa60;
+      constexpr std::uintptr_t ExtraContainerNew = 0x227faac;
+      constexpr std::uintptr_t ExtraContainerRelease = 0x227fb08;
+      constexpr std::uintptr_t NewStateWrapper = 0x227228c;
+      constexpr std::uintptr_t tlsThreadContext = 0x2207c30;
+      constexpr std::uintptr_t GlobalCallbacksGetter = 0x2275b6c;
+   }
 }
