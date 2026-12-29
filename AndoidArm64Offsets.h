@@ -154,5 +154,24 @@ namespace Roblox {
       constexpr std::uintptr_t TaskScheduler_JobStart = 0x20715bc;
       constexpr std::uintptr_t TaskScheduler_JobStop = 0x2071868;
       constexpr std::uintptr_t TaskScheduler_JobConstructor = 0x202273c;
+      constexpr int TaskScheduler_Mutex = 0x98;
+      constexpr int TaskScheduler_CycleOverrideMutex = 0x190;
+      constexpr int TaskScheduler_RescheduleMutex = 0x1b0;
+      constexpr int TaskScheduler_InFlightCondition = 0x120;
+   }
+   namespace Remote {
+      constexpr std::uintptr_t FireServer = 0x49702a8;
+      constexpr std::uintptr_t FireAllClients = 0x4970b30;
+      constexpr std::uintptr_t InvokeServer = 0x544ee14;
+      constexpr std::uintptr_t InvokeClient = 0x544f93c;
+      constexpr std::uintptr_t OnServerEvent = 0x4971830;
+      constexpr std::uintptr_t OnClientEvent = 0x4971830;
+      constexpr std::uintptr_t OnClientInvoke = 0x54502f0;
+      constexpr std::uintptr_t OnServerInvoke = 0x5450180;
+   }
+   namespace Telemetry {
+      constexpr std::uintptr_t Ecv2Label = 0x3ccc0e;
+      constexpr std::uintptr_t Ecsv2Url = 0x4fc8be;
+      constexpr std::uintptr_t ClientEndpoint = 0x5ce857;
    }
 }
