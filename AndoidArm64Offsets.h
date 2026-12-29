@@ -30,6 +30,38 @@ namespace Roblox {
       constexpr std::uintptr_t luaE_newthread = 0x2353c04;
       constexpr std::uintptr_t luaC_step = 0x227b2b8;
       constexpr std::uintptr_t luaF_newCclosure = 0x22774b4;
+// Version: v750
+#pragma once
+#include <cstdint>
+
+namespace Roblox {
+   namespace Luau {
+      constexpr std::uintptr_t lua_execute = 0x235c534;
+      constexpr std::uintptr_t luaG_runerror = 0x26de9c0;
+      constexpr std::uintptr_t luaB_setmetatable = 0x415a0cc;
+      constexpr std::uintptr_t luaB_getmetatable = 0x415bd30;
+      constexpr std::uintptr_t luau_yield = 0x23f9c28;
+      constexpr std::uintptr_t lua_loadsafe = 0x31bc784;
+      constexpr std::uintptr_t luaD_checkCstack = 0x31c0ab0;
+      constexpr std::uintptr_t lua_pushinstance = 0x227fd84;
+      constexpr std::uintptr_t lua_GcInfo = 0x4159ba0;
+      constexpr std::uintptr_t luaV_gettable = 0x2277140;
+      constexpr std::uintptr_t luaV_settable = 0x22762e4;
+      constexpr std::uintptr_t lua_gettop = 0x235d984;
+      constexpr std::uintptr_t luaB_setfenv = 0x4159ff8;
+      constexpr std::uintptr_t lua_getglobal = 0x2276ff8;
+      constexpr std::uintptr_t lua_setglobal = 0x22761f8;
+      constexpr std::uintptr_t luau_load = 0x2356308;
+      constexpr std::uintptr_t lua_newthread = 0x2353b34;
+      constexpr std::uintptr_t lua_pushvalue = 0x227611c;
+      constexpr std::uintptr_t pushcclosurek = 0x2277348;
+      constexpr std::uintptr_t lua_setfield = 0x22761f8;
+      constexpr std::uintptr_t lua_tolstring = 0x235c754;
+      constexpr std::uintptr_t luaD_callny = 0x23efc74;
+      constexpr std::uintptr_t luaD_throw = 0x26deb00;
+      constexpr std::uintptr_t luaE_newthread = 0x2353c04;
+      constexpr std::uintptr_t luaC_step = 0x227b2b8;
+      constexpr std::uintptr_t luaF_newCclosure = 0x22774b4;
       constexpr std::uintptr_t lua_newstate = 0x2274f88;
       constexpr std::uintptr_t lua_getthreaddata = 0x35ff17c;
       constexpr std::uintptr_t luaL_register = 0x2276940;
@@ -76,7 +108,6 @@ namespace Roblox {
       constexpr std::uintptr_t lua_isCclosure = 0x31b81f4;
       constexpr std::uintptr_t lua_clonefunction = 0x23f4b6c;
       constexpr std::uintptr_t TeleportImpl = 0x4af235c;
-      constexpr int lua_state = 0x210;
    }
    namespace ScriptContext {
       constexpr std::uintptr_t ScriptContextResume = 0x23595b8;
@@ -125,5 +156,35 @@ namespace Roblox {
       constexpr std::uintptr_t Spawn = 0x23ffe48;
       constexpr std::uintptr_t loadstring = 0x419e910;
       constexpr std::uintptr_t Thread_Cancel = 0x25f277c;
+   }
+   namespace Job {
+      constexpr std::uintptr_t Start = 0x20715bc;
+      constexpr std::uintptr_t Stop = 0x2071868;
+   }
+   namespace Fire {
+      constexpr std::uintptr_t FireProximityPrompt = 0x48d65b8;
+      constexpr std::uintptr_t FireClickDetector = 0x4fd6720;
+      constexpr std::uintptr_t FireRightMouseClick = 0x1d45e48;
+      constexpr std::uintptr_t FireMouseHoverEnter = 0x1d45e48;
+      constexpr std::uintptr_t FireMouseHoverLeave = 0x1d45e48;
+      constexpr std::uintptr_t FireTouchInterest = 0x5a3bf04;
+   }
+   namespace LuaState {
+      constexpr std::uintptr_t GetGlobalState = 0x2353404;
+      constexpr std::uintptr_t ScriptContextToOwner = 0x234f2e4;
+      constexpr int lua_state = 0x210;
+   }
+   namespace task {
+      constexpr std::uintptr_t wait = 0x25d5378;
+      constexpr std::uintptr_t defer = 0x2462374;
+      constexpr std::uintptr_t delay = 0x240de50;
+      constexpr std::uintptr_t cancel = 0x25f277c;
+      constexpr std::uintptr_t spawn = 0x2462374;
+      constexpr std::uintptr_t synchronize = 0x4145c94;
+      constexpr std::uintptr_t taskscheduler = 0x20066ac;
+      constexpr std::uintptr_t TaskSheduler_Ptr = 0x2022ad8;
+      constexpr std::uintptr_t TaskScheduler_JobStart = 0x20715bc;
+      constexpr std::uintptr_t TaskScheduler_JobStop = 0x2071868;
+      constexpr std::uintptr_t TaskScheduler_JobConstructor = 0x202273c;
    }
 }
