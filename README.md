@@ -1,5 +1,5 @@
 Кароче, чтобы он заработал:
-1) Скачайте все "dumper.py" и "Targets.py"
+1) Скачайте файлы "dumper.py" и "Targets.py"
 2) Создайте папку на рабочем столе с названиями "RbxDumper"
 3) Перекинуте в папку "RbxDumper" файл "dumper.py" и "Targets.py"
 4) Откройте IDA Pro
