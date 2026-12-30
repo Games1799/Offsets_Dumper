@@ -1,13 +1,13 @@
-# Ida Pro Wevorn Offsets Dumper v1
+# Ida Pro Wevorn Offsets Dumper v2
 import importlib.util
 import ida_idaapi
 import ida_bytes
 import ida_funcs
-import ida_xref
 import idautils
 import ida_name
 import ida_ida
 import ida_ua
+import time
 import os
 
 '''
@@ -26,8 +26,8 @@ Targets = {
          "Xref_Max_On_Xref": 10, # Максимальное количество xref у нейденной функции (по умолчанию отключено)
          "Xref_Function_Size_Min": 1, # Минимальный размер найденной функции (по умолчанию отключено)
          "Xref_Function_Size_Max": 1, # Максимальный размер найденной функции (по умолчанию отключено)
-         "Bytes": "" # Поиск по байтам (высший приоритет, по умолчанию отключено)
-         "IsSruct": False, # Является ли структурой (по умолчанию отелючено) (работает только вместе с поиском по байтам)
+         "Bytes": "", # Поиск по байтам (высший приоритет, по умолчанию отключено)
+         "IsStruct": False, # Является ли структурой (по умолчанию отелючено) (работает только вместе с поиском по байтам)
          "IsData": False, # Является ли Data (поиск по строке к LOC) (по умолчанию отключено)
          "Data_Size_Min": 100, # Минимальный размер функции у даты (по умолчанию отключено)
          "Data_Size_Max": 500, # Максимальный размер функции у даты (по умолчанию отключено)
@@ -42,8 +42,22 @@ Spec = importlib.util.spec_from_file_location("Targets", TargetsPath)
 Module = importlib.util.module_from_spec(Spec)
 Spec.loader.exec_module(Module)
 Targets = Module.Targets
+StartTime = time.perf_counter()
 
 Results = {category: {} for category in Targets}
+ContainsTargets = []
+ExactTargets = {}
+for category, functions in Targets.items():
+   for name, data in functions.items():
+      if data.get("Bytes", ""):
+         continue
+      Target = (category, name, data)
+      if data.get("String_Contains", False):
+         ContainsTargets.append(Target)
+      else:
+         ExactTargets.setdefault(data["String"], []).append(Target)
+
+XrefCache = {}
 for category, functions in Targets.items():
    for name, data in functions.items():
       Bytes = data.get("Bytes", "")
@@ -72,66 +86,72 @@ for category, functions in Targets.items():
          Results[category][name] = [Address]
                   
 for string in idautils.Strings():
-   for category, functions in Targets.items():
-      for name, data in functions.items():
-         if data.get("Bytes", ""):
-            continue
-         if (data["String"] in str(string) if data.get("String_Contains", False) else str(string) == data["String"]):
-            Addresses = []
-            if data.get("Xref", 0) > 0 or data.get("UseXref", False):
-               print(f"[STRING] {name} | {str(string)} | EA: {string.ea:X} | XREFs: {len(list(idautils.XrefsTo(string.ea)))}")
-               for index, xref in enumerate(idautils.XrefsTo(string.ea), 1):
-                  if data.get("Xref", 0) > 0 and index != data["Xref"]:
-                     continue
-                  if data.get("IsData", False):
-                     Address = ida_bytes.get_qword(xref.frm - 8)
-                     if not ida_name.get_name(Address).startswith("loc_"):
-                        continue
-                     Function = ida_funcs.get_func(Address)
-                     if not Function:
-                        continue
-                     if data.get("Data_Size_Min", 0) and Function.end_ea - Address < data["Data_Size_Min"]:
-                        continue
-                     if data.get("Data_Size_Max", 0) and Function.end_ea - Address > data["Data_Size_Max"]:
-                        continue
-                  else:
-                     Function = ida_funcs.get_func(xref.frm)
-                     if not Function:
-                        continue
-                     Address = Function.start_ea
-                     if data.get("Xref_Function_Size_Min", 0) and Function.end_ea - Function.start_ea < data["Xref_Function_Size_Min"]:
-                        continue
-                     if data.get("Xref_Function_Size_Max", 0) and Function.end_ea - Function.start_ea > data["Xref_Function_Size_Max"]:
-                        continue
-                     if "Xref_Count_On_Xref" in data and len(list(idautils.XrefsTo(Address))) != data["Xref_Count_On_Xref"]:
-                        continue
-                     if data.get("Xref_Min_On_Xref", 0) and len(list(idautils.XrefsTo(Address))) < data["Xref_Min_On_Xref"]:
-                        continue
-                     if data.get("Xref_Max_On_Xref", 0) and len(list(idautils.XrefsTo(Address))) > data["Xref_Max_On_Xref"]:
-                        continue
-                  Found = Results[category].setdefault(name, [])
-                  if Address not in Addresses:
-                     Addresses.append(Address)
-               if "Xref_Count" in data and len(Addresses) != data["Xref_Count"]:
+   String = str(string)
+   Matches = list(ExactTargets.get(String, []))
+   for Target in ContainsTargets:
+      if Target[2]["String"] in String:
+         Matches.append(Target)
+   for category, name, data in Matches:
+      Addresses = []
+      if data.get("Xref", 0) > 0 or data.get("UseXref", False):
+         Xrefs = list(idautils.XrefsTo(string.ea))
+         for index, xref in enumerate(Xrefs, 1):
+            if data.get("Xref", 0) > 0 and index != data["Xref"]:
+               continue
+            if data.get("IsData", False):
+               Address = ida_bytes.get_qword(xref.frm - 8)
+               if not ida_name.get_name(Address).startswith("loc_"):
                   continue
-               if data.get("Xref_Min", 0) and len(Addresses) < data["Xref_Min"]:
+               Function = ida_funcs.get_func(Address)
+               if not Function:
                   continue
-               if data.get("Xref_Max", 0) and len(Addresses) > data["Xref_Max"]:
+               DataSize = Function.end_ea - Address
+               if data.get("Data_Size_Min", 0) and DataSize < data["Data_Size_Min"]:
                   continue
-               Found = Results[category].setdefault(name, [])
-               for Address in Addresses:
-                  if Address not in Found:
-                     Found.append(Address)
+               if data.get("Data_Size_Max", 0) and DataSize > data["Data_Size_Max"]:
+                  continue
             else:
-               Found = Results[category].setdefault(name, [])
-               if string.ea not in Found:
-                  Found.append(string.ea)
+               Function = ida_funcs.get_func(xref.frm)
+               if not Function:
+                  continue
+               Address = Function.start_ea
+               Size = Function.end_ea - Address
+               if data.get("Xref_Function_Size_Min", 0) and Size < data["Xref_Function_Size_Min"]:
+                  continue
+               if data.get("Xref_Function_Size_Max", 0) and Size > data["Xref_Function_Size_Max"]:
+                  continue
+               if any(key in data for key in ("Xref_Count_On_Xref", "Xref_Min_On_Xref", "Xref_Max_On_Xref")):
+                  Count = sum(1 for _ in idautils.XrefsTo(Address))
+                  if "Xref_Count_On_Xref" in data and Count != data["Xref_Count_On_Xref"]:
+                     continue
+                  if data.get("Xref_Min_On_Xref", 0) and Count < data["Xref_Min_On_Xref"]:
+                     continue
+                  if data.get("Xref_Max_On_Xref", 0) and Count > data["Xref_Max_On_Xref"]:
+                     continue
+            if Address not in Addresses:
+               Addresses.append(Address)
+         Count = len(Xrefs)
+         if data.get("Xref_Count", 0) and Count != data["Xref_Count"]:
+            continue
+         if data.get("Xref_Min", 0) and Count < data["Xref_Min"]:
+            continue
+         if data.get("Xref_Max", 0) and Count > data["Xref_Max"]:
+            continue
+         Found = Results[category].setdefault(name, [])
+         for Address in Addresses:
+            if Address not in Found:
+               Found.append(Address)
+      else:
+         Found = Results[category].setdefault(name, [])
+         if string.ea not in Found:
+            Found.append(string.ea)
                
 Desktop = os.path.join(os.path.expanduser("~"), "Desktop")
 OutputPath = os.path.join(os.path.dirname(TargetsPath), "offsets.h")
 
 with open(OutputPath, "w", encoding="utf-8") as file:
    file.write("// Version: v750\n")
+   file.write(f"// Duration: {time.perf_counter() - StartTime:.3f}s\n")
    file.write("#pragma once\n")
    file.write("#include <cstdint>\n\n")
    file.write("namespace Roblox {\n")
