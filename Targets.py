@@ -27,7 +27,7 @@ Targets = {
          "Bytes": "? ? ? A9 FD 03 00 91 ? ? ? 79 ? ? ? 71",
       },
       "lua_pushinstance": {
-         "Bytes": "? ? ? D1 ? ? ? A9 ? ? ? A9 ? ? ? 91 ? ? ? F9 F3 03 00 AA ? ? ? B4",
+         "Bytes": "? ? ? A9 ? ? ? A9 FD 03 00 91 F3 03 01 AA F4 03 00 AA ? ? ? 94 ? ? ? 36 E0 03 14 AA E1 03 13 AA",
       },
       "lua_GcInfo": {
          "String": "getfenv",
@@ -65,7 +65,7 @@ Targets = {
          "Bytes": "? ? ? A9 ? ? ? A9 FD 03 00 91 ? ? ? F9 F3 03 00 AA ? ? ? A9 3F 01 08 EB ? ? ? 54 E0 03 13 AA",
       },
       "lua_pushvalue": {
-         "Bytes": "? ? ? A9 ? ? ? A9 FD 03 00 91 ? ? ? 39 F3 03 00 AA F4 03 01 2A ? ? ? 36 ? ? ? 91 E0 03 13 AA E1 03 13 AA ? ? ? 94 ? ? ? A9 ? ? ? F9 ? ? ? 91 3F 01 08 EB ? ? ? 54 E0 03 13 AA ? ? ? 52 ? ? ? 94 ? ? ? 34 ? ? ? 71 ? ? ? 54 ? ? ? F9 ? ? ? ? ? ? ? 91 09 51 34 8B ? ? ? F9 ? ? ? D1 3F 01 08 EB 20 31 8A 9A ? ? ? 14 ? ? ? 12 9F 02 08 6B ? ? ? 54 ? ? ? F9 00 D1 34 8B ? ? ? 14 E0 03 13 AA E1 03 14 2A ? ? ? 94 ? ? ? F9 ? ? ? 3D",
+         "Bytes": "? ? ? A9 ? ? ? F9 ? ? ? A9 ? ? ? A9 FD 03 00 91 F4 03 02 AA ? ? ? 71",
       },
       "pushcclosurek": {
          "Bytes": "? ? ? A9 ? ? ? A9 ? ? ? A9 ? ? ? A9 FD 03 00 91 ? ? ? F9 F6 03 04 AA F4 03 03 2A",
@@ -199,7 +199,7 @@ Targets = {
          "Bytes": "? ? ? A9 FD 03 00 91 ? ? ? 71 ? ? ? 54 ? ? ? F9 ? ? ? F9 08 51 21 8B ? ? ? D1 1F 01 09 EB ? ? ? ? ? ? ? 91 00 31 89 9A ? ? ? 14 ? ? ? 12 3F 00 08 6B ? ? ? 54 ? ? ? F9 00 D1 21 8B ? ? ? 14 ? ? ? 94 ? ? ? B9 ? ? ? 34",
       },
       "lua_pushnumber": {
-         "Bytes": "? ? ? A9 ? ? ? A9 FD 03 00 91 ? ? ? A9 F3 03 00 AA F4 03 01 2A ? ? ? F9 ? ? ? 91 5F 01 09 EB ? ? ? 54 E0 03 13 AA ? ? ? 52 ? ? ? 94 ? ? ? 34 ? ? ? F9 80 02 62 1E",
+         "Bytes": "? ? ? FC ? ? ? A9 ? ? ? F9 ? ? ? 91 ? ? ? A9 08 40 60 1E",
       },
       "lua_objlen": {
          "Bytes": "? ? ? A9 FD 03 00 91 ? ? ? 71 ? ? ? 54 ? ? ? F9 ? ? ? F9 08 51 21 8B ? ? ? D1 1F 01 09 EB ? ? ? ? ? ? ? 91 00 31 89 9A ? ? ? 14 ? ? ? 12 3F 00 08 6B ? ? ? 54 ? ? ? F9 00 D1 21 8B ? ? ? 14 ? ? ? 94 ? ? ? B9 E8 03 1F 2A",
@@ -248,6 +248,18 @@ Targets = {
       "TeleportImpl": {
          "String": "The previous teleport is in processing",
          "UseXref": True,
+      },
+      "lua_pushstring": {
+         "Bytes": "? ? ? A9 ? ? ? A9 FD 03 00 91 F4 03 00 AA ? ? ? B4 E0 03 01 AA F3 03 01 AA ? ? ? 95",
+      },
+      "lua_pushinteger": {
+         "Bytes": "? ? ? A9 ? ? ? A9 FD 03 00 91 ? ? ? A9 F3 03 00 AA F4 03 01 2A ? ? ? F9 ? ? ? 91 5F 01 09 EB ? ? ? 54 E0 03 13 AA ? ? ? 52 ? ? ? 94 ? ? ? 34 ? ? ? F9 80 02 62 1E",
+      },
+      "lua_pushnil": {
+         "Bytes": "? ? ? A9 ? ? ? F9 FD 03 00 91 ? ? ? A9 F3 03 00 AA ? ? ? F9 ? ? ? 91 5F 01 09 EB",
+      },
+      "lua_pushhlightuserdatatagged": {
+         "Bytes": "? ? ? A9 ? ? ? F9 ? ? ? A9 FD 03 00 91 ? ? ? A9 F4 03 02 2A",
       },
    },
    "ScriptContext": {
@@ -396,6 +408,20 @@ Targets = {
          "UseXref": True,
       },
    },
+   "Instance": {
+      "New": {
+         "String": "Unable to parent new Instance during parallel execution.",
+         "UseXref": True,
+      },
+      "GetAttribute": {
+         "String": "[DFLog::HugeHugePersistentLog] Part {} is too large, treating as persistent.",
+         "UseXref": True,
+      },
+      "SetAttribute": {
+         "String": "Attempt to assign attribute %s. CoreScript permission required",
+         "UseXref": True,
+      },
+   },
    "Job": {
       "Start": {
          "String": "[FLog::TaskSchedulerRun] JobStart. this: %p arbiter: %p time: %u",
@@ -432,7 +458,7 @@ Targets = {
    },
    "LuaState": {
       "GetGlobalState": {
-         "Bytes": "? ? ? A9 ? ? ? A9 FD 03 00 91 F3 03 02 AA F4 03 01 AA ? ? ? 94 E1 03 14 AA",
+         "Bytes": "? ? ? A9 ? ? ? A9 FD 03 00 91 F3 03 01 AA ? ? ? 97 F4 03 00 AA E0 03 13 AA ? ? ? 97 E1 03 00 2A",
       },
       "ScriptContextToOwner": {
          "Bytes": "? ? ? D1 ? ? ? A9 ? ? ? 91 ? ? ? 91 ? ? ? 88 ? ? ? 71 ? ? ? 54 ? ? ? D1 ? ? ? A9 ? ? ? 91 C0 03 5F D6 ? ? ? ? ? ? ? 91 ? ? ? 91 ? ? ? 91 ? ? ? F9 ? ? ? F9 ? ? ? D1 E0 03 1F 2A ? ? ? D1 ? ? ? 95 ? ? ? 94 ? ? ? 39",
@@ -594,6 +620,40 @@ Targets = {
          "UseXref": True,
       },
    },
+   "Memory": {
+      "GetTotalMemoryUsageMb": {
+         "Bytes": "? ? ? A9 FD 03 00 91 ? ? ? 97 ? ? ? 9E ? ? ? 52 01 01 27 1E 00 08 21 1E ? ? ? A8 C0 03 5F D6 ? ? ? B0",
+      },
+      "GetMemoryUsageMbForTag": {
+         "Bytes": "? ? ? FC ? ? ? A9 ? ? ? F9 ? ? ? A9 ? ? ? 91 ? ? ? B0 F3 03 01 2A",
+      },
+   },
+   "DataModel": {
+      "HeartBeat": {
+         "String": "[FLog::CloseDataModel] Create DataModel - heartbeat(%d)",
+         "UseXref": True,
+      },
+      "Setup": {
+         "String": "ContentInitResult",
+         "UseXref": True,
+      },
+      "ClearContent": {
+         "String": "[FLog::CloseDataModel] Clearing StarterPack -- %d Instances",
+         "UseXref": True,
+      },
+      "HeartBeatJob": {
+         "String": "[FLog::DataModelJobs] Heartbeat start, data model: %p",
+         "UseXref": True,
+      },
+      "PhysicsJob": {
+         "String": "[FLog::DataModelJobs] Physics Job start, data model: %p",
+         "UseXref": True,
+      },
+      "GcStep": {
+         "String": "[FLog::DataModelJobs] GC step start, data model: %p",
+         "UseXref": True,
+      },
+   },
    "Misc": {
       "ResumeStart": {
          "String": "cannot resume non-suspended coroutine",
@@ -601,14 +661,6 @@ Targets = {
       },
       "pushinstance_registry": {
          "Bytes": "? ? ? D1 ? ? ? A9 ? ? ? A9 ? ? ? 91 ? ? ? F9 F3 03 00 AA ? ? ? B4",
-      },
-      "DataModel_HeartBeat": {
-         "String": "[FLog::CloseDataModel] Create DataModel - heartbeat(%d)",
-         "UseXref": True,
-      },
-      "DataModel_Setup": {
-         "String": "ContentInitResult",
-         "UseXref": True,
       },
       "Get_Property": {
          "String": "Unable to query property {}. It is not scriptable",
@@ -682,22 +734,6 @@ Targets = {
       },
       "SetSandboxed": {
          "String": "Sandboxed cannot be changed on a %s",
-         "UseXref": True,
-      },
-      "HeartBeatJob": {
-         "String": "[FLog::DataModelJobs] Heartbeat start, data model: %p",
-         "UseXref": True,
-      },
-      "PhysicsJob": {
-         "String": "[FLog::DataModelJobs] Physics Job start, data model: %p",
-         "UseXref": True,
-      },
-      "GcStep": {
-         "String": "[FLog::DataModelJobs] GC step start, data model: %p",
-         "UseXref": True,
-      },
-      "DataModel_ClearContent": {
-         "String": "[FLog::CloseDataModel] Clearing StarterPack -- %d Instances",
          "UseXref": True,
       },
       "RenderViewBindWorkspace": {
