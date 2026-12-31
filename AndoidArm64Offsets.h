@@ -1,4 +1,5 @@
 // Version: v750
+// Duration: 23.195s
 #pragma once
 #include <cstdint>
 
@@ -11,7 +12,7 @@ namespace Roblox {
       constexpr std::uintptr_t luau_yield = 0x23f9c28;
       constexpr std::uintptr_t lua_loadsafe = 0x31bc784;
       constexpr std::uintptr_t luaD_checkCstack = 0x31c0ab0;
-      constexpr std::uintptr_t lua_pushinstance = 0x227fd84;
+      constexpr std::uintptr_t lua_pushinstance = 0x227fb50;
       constexpr std::uintptr_t lua_GcInfo = 0x4159ba0;
       constexpr std::uintptr_t luaV_gettable = 0x2277140;
       constexpr std::uintptr_t luaV_settable = 0x22762e4;
@@ -21,7 +22,7 @@ namespace Roblox {
       constexpr std::uintptr_t lua_setglobal = 0x22761f8;
       constexpr std::uintptr_t luau_load = 0x2356308;
       constexpr std::uintptr_t lua_newthread = 0x2353b34;
-      constexpr std::uintptr_t lua_pushvalue = 0x227611c;
+      constexpr std::uintptr_t lua_pushvalue = 0x31b865c;
       constexpr std::uintptr_t pushcclosurek = 0x2277348;
       constexpr std::uintptr_t lua_setfield = 0x22761f8;
       constexpr std::uintptr_t lua_tolstring = 0x235c754;
@@ -60,7 +61,7 @@ namespace Roblox {
       constexpr std::uintptr_t luaL_error = 0x31ce24c;
       constexpr std::uintptr_t luaL_checkany = 0x23beed0;
       constexpr std::uintptr_t lua_toboolean = 0x235dbdc;
-      constexpr std::uintptr_t lua_pushnumber = 0x227e790;
+      constexpr std::uintptr_t lua_pushnumber = 0x22781ec;
       constexpr std::uintptr_t lua_objlen = 0x23c0b10;
       constexpr std::uintptr_t lua_createtable = 0x2276e10;
       constexpr std::uintptr_t luaH_new = 0x22753b0;
@@ -76,6 +77,10 @@ namespace Roblox {
       constexpr std::uintptr_t lua_isCclosure = 0x31b81f4;
       constexpr std::uintptr_t lua_clonefunction = 0x23f4b6c;
       constexpr std::uintptr_t TeleportImpl = 0x4af235c;
+      constexpr std::uintptr_t lua_pushstring = 0x2277fb4;
+      constexpr std::uintptr_t lua_pushinteger = 0x227e790;
+      constexpr std::uintptr_t lua_pushnil = 0x2278700;
+      constexpr std::uintptr_t lua_pushhlightuserdatatagged = 0x227e0a0;
    }
    namespace ScriptContext {
       constexpr std::uintptr_t ScriptContextResume = 0x23595b8;
@@ -125,6 +130,11 @@ namespace Roblox {
       constexpr std::uintptr_t loadstring = 0x419e910;
       constexpr std::uintptr_t Thread_Cancel = 0x25f277c;
    }
+   namespace Instance {
+      constexpr std::uintptr_t New = 0x23c9730;
+      constexpr std::uintptr_t GetAttribute = 0x5d5d088;
+      constexpr std::uintptr_t SetAttribute = 0x23c3338;
+   }
    namespace Job {
       constexpr std::uintptr_t Start = 0x20715bc;
       constexpr std::uintptr_t Stop = 0x2071868;
@@ -138,7 +148,7 @@ namespace Roblox {
       constexpr std::uintptr_t FireTouchInterest = 0x5a3bf04;
    }
    namespace LuaState {
-      constexpr std::uintptr_t GetGlobalState = 0x2353404;
+      constexpr std::uintptr_t GetGlobalState = 0x4164b98;
       constexpr std::uintptr_t ScriptContextToOwner = 0x234f2e4;
       constexpr int lua_state = 0x210;
    }
@@ -189,11 +199,21 @@ namespace Roblox {
       constexpr std::uintptr_t Once = 0x412ee58;
       constexpr std::uintptr_t Wait = 0x24062ac;
    }
+   namespace Memory {
+      constexpr std::uintptr_t GetTotalMemoryUsageMb = 0x486d3ac;
+      constexpr std::uintptr_t GetMemoryUsageMbForTag = 0x486cc18;
+   }
+   namespace DataModel {
+      constexpr std::uintptr_t HeartBeat = 0x2137550;
+      constexpr std::uintptr_t Setup = 0x2139730;
+      constexpr std::uintptr_t ClearContent = 0x4988ee8;
+      constexpr std::uintptr_t HeartBeatJob = 0x2440c50;
+      constexpr std::uintptr_t PhysicsJob = 0x2428658;
+      constexpr std::uintptr_t GcStep = 0x24d5c7c;
+   }
    namespace Misc {
       constexpr std::uintptr_t ResumeStart = 0x31c0df4;
       constexpr std::uintptr_t pushinstance_registry = 0x227fd84;
-      constexpr std::uintptr_t DataModel_HeartBeat = 0x2137550;
-      constexpr std::uintptr_t DataModel_Setup = 0x2139730;
       constexpr std::uintptr_t Get_Property = 0x56d92b4;
       constexpr std::uintptr_t queue_on_teleport = 0x4afb014;
       constexpr std::uintptr_t RunService_RenderStepped = 0x23e50e4;
@@ -213,10 +233,6 @@ namespace Roblox {
       constexpr std::uintptr_t SetParentInternal = 0x20d808c;
       constexpr std::uintptr_t PlayerVerifySetParent = 0x2317c60;
       constexpr std::uintptr_t SetSandboxed = 0x30e0e88;
-      constexpr std::uintptr_t HeartBeatJob = 0x2440c50;
-      constexpr std::uintptr_t PhysicsJob = 0x2428658;
-      constexpr std::uintptr_t GcStep = 0x24d5c7c;
-      constexpr std::uintptr_t DataModel_ClearContent = 0x4988ee8;
       constexpr std::uintptr_t RenderViewBindWorkspace = 0x24b7d34;
       constexpr std::uintptr_t MarketPlaceService_PromptPremiumPurchase = 0x3c60394;
       constexpr std::uintptr_t RequireModuleScript = 0x2362a60;
