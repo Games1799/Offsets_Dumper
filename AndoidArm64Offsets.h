@@ -1,5 +1,5 @@
 // Version: v751
-// Duration: 24.341s
+// Duration: 25.533s
 #pragma once
 #include <cstdint>
 
@@ -9,7 +9,11 @@ namespace Roblox {
       constexpr std::uintptr_t luaL_newstate = 0x4312eac;
       constexpr std::uintptr_t lua_newstate = 0x22b6988;
       constexpr std::uintptr_t lua_pushboolean = 0x239900c;
+      constexpr std::uintptr_t lua_pushvector = 0x22b9f34;
+      constexpr std::uintptr_t luaO_pushfstring = 0x2719374;
+      constexpr std::uintptr_t luaO_pushvfstring = 0x241da60;
       constexpr std::uintptr_t luaA_pushvalue = 0x241d41c;
+      constexpr std::uintptr_t lua_pushunsigned = 0x2447eec;
       constexpr std::uintptr_t lua_gettable = 0x239b004;
       constexpr std::uintptr_t luaG_runerror = 0x27192cc;
       constexpr std::uintptr_t luaB_setmetatable = 0x4313948;
@@ -65,7 +69,7 @@ namespace Roblox {
       constexpr std::uintptr_t luaL_error = 0x57bdcd0;
       constexpr std::uintptr_t luaL_checkany = 0x23f8928;
       constexpr std::uintptr_t lua_toboolean = 0x2397f60;
-      constexpr std::uintptr_t lua_pushnumber = 0x22c01cc;
+      constexpr std::uintptr_t lua_pushnumber = 0x22b9c08;
       constexpr std::uintptr_t lua_objlen = 0x23fa558;
       constexpr std::uintptr_t lua_createtable = 0x22b880c;
       constexpr std::uintptr_t luaH_new = 0x22b6d90;
@@ -82,7 +86,7 @@ namespace Roblox {
       constexpr std::uintptr_t lua_insert = 0x242e204;
       constexpr std::uintptr_t TeleportImpl = 0x4cc53dc;
       constexpr std::uintptr_t lua_pushstring = 0x22b99d0;
-      constexpr std::uintptr_t lua_pushinteger = 0x2447eec;
+      constexpr std::uintptr_t lua_pushinteger = 0x22c01cc;
       constexpr std::uintptr_t lua_pushnil = 0x22ba124;
       constexpr std::uintptr_t luaC_threadbarrier = 0x23f3280;
       constexpr std::uintptr_t ensure_stack = 0x23f96a0;
